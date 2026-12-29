@@ -7,8 +7,8 @@ I reconstructed the baseline and comparison snapshots from saved evidence and ma
 | Image package advisory occurrences | 3,303 | 1,219 | 2,087 | 3 |
 | Distinct CVE identifiers | 639 | 294 | 345 | 0 |
 | Failed configuration occurrences | 1,220 | 1,176 | 75 | 31 |
-| Scanned image references | 41 | 40 | — | — |
-| Pod records checked | 57 | 54 | — | — |
+| Scanned image references | 41 | 40 | N/A | N/A |
+| Pod records checked | 57 | 54 | N/A | N/A |
 
 ### What changed
 
