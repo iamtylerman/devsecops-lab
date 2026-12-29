@@ -1,0 +1,29 @@
+---
+- name: Audit Linux kubelet controls without reading file contents
+  hosts: audit_targets
+  gather_facts: false
+  become: false
+  serial: 1
+  tasks:
+    - name: Collect system service state
+      ansible.builtin.service_facts:
+
+    - name: Read file metadata without checksums or symlink traversal
+      ansible.builtin.stat:
+        path: /var/lib/kubelet/config.yaml
+        follow: false
+        get_checksum: false
+        get_mime: false
+        get_attributes: false
+      register: kubelet_config
+
+    - name: Check a local hardening policy
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.services['kubelet.service'].state == 'running'
+          - kubelet_config.stat.isreg | default(false)
+          - kubelet_config.stat.uid == 0
+          - kubelet_config.stat.gid == 0
+          - kubelet_config.stat.mode in ['0400', '0600']
+        quiet: true
+        fail_msg: Service state or file policy needs review. No change was made.

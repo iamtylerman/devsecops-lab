@@ -1,0 +1,17 @@
+devsecops-lab
+Copyright 2026 iamtylerman
+
+The original scripts, tests, documentation and sample dashboard in this
+repository are offered under the MIT license. The evidence reader implements
+a local integration contract. It does not include TrivyHub application code,
+interface assets or history. The lab integration builds on TrivyHub by
+theo-mrn and contributors. The reference mirror credits the upstream project
+under MIT in its README. The exact upstream distribution terms must be
+verified before redistributing that source.
+
+Trivy is maintained by Aqua Security and contributors. Prometheus, Grafana,
+Kubernetes, kube-bench, Ansible and the other tools referenced here are
+external dependencies or integration targets. They retain their own
+licenses. No third-party images, binaries, policies, databases or Helm
+archives are bundled. Examples are fictional and the dashboard is an
+independent template. See docs/usage.md for upstream project links.

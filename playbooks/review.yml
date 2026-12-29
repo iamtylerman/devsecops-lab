@@ -1,0 +1,41 @@
+---
+- name: Check a local pair of complete snapshots against saved receipts
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  become: false
+  tasks:
+    - name: Validate the controller and input directory
+      ansible.builtin.assert:
+        that:
+          - ansible_connection == 'local'
+          - evidence_dir is defined
+          - evidence_dir is match('^/')
+        quiet: true
+
+    - name: Verify coverage, receipts and identity changes offline
+      ansible.builtin.command:
+        argv:
+          - "{{ ansible_playbook_python }}"
+          - "{{ playbook_dir }}/../scripts/the_eye.py"
+          - "{{ evidence_dir }}/after"
+          - --baseline
+          - "{{ evidence_dir }}/before"
+          - --policy
+          - "{{ evidence_dir }}/policy.json"
+          - --receipts
+          - "{{ evidence_dir }}/receipts.json"
+      register: evidence_review
+      changed_when: false
+      check_mode: false
+      no_log: true
+
+    - name: Reconcile occurrence accounting
+      vars:
+        outcome: "{{ evidence_review.stdout | from_json }}"
+      ansible.builtin.assert:
+        that:
+          - outcome.baseline.occurrences - outcome.absent + outcome.new_occurrences == outcome.current.occurrences
+          - outcome.retired_occurrences + outcome.absent_on_retained == outcome.absent
+          - outcome.baseline.configuration_failures - outcome.absent_checks + outcome.new_checks == outcome.current.configuration_failures
+        quiet: true
